@@ -1,0 +1,30 @@
+{
+  "name": "yantai-writing-workbench",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:selection": "node --test tests/rewrite-selection.test.cjs",
+    "test:planning": "node --test tests/volume-route.test.cjs",
+    "test:rhythm": "node --test tests/rhythm-runs.test.cjs"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.11.0",
+    "@tiptap/extension-document": "^3.11.0",
+    "@tiptap/extension-paragraph": "^3.11.0",
+    "@tiptap/extension-text": "^3.11.0",
+    "@tiptap/extensions": "^3.11.0",
+    "@tiptap/vue-3": "^3.11.0",
+    "lucide-vue-next": "^0.468.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.0",
+    "typescript": "~5.7.0",
+    "vite": "^6.0.0",
+    "vue-tsc": "^3.3.14"
+  }
+}
