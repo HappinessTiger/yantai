@@ -3,9 +3,10 @@
 > **AI 起草与规划，你来审改与定稿。**  
 > 一款面向个人作者、本地运行的长篇小说辅助创作工作台。采用 **Vue 3 + TypeScript + Tiptap + FastAPI + SQLite**，零外部数据库依赖，稿件与密钥全部保存在本机。
 
+[![CI](https://github.com/HappinessTiger/yantai/actions/workflows/ci.yml/badge.svg)](https://github.com/HappinessTiger/yantai/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/HappinessTiger/yantai)](https://github.com/HappinessTiger/yantai/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)
-![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933.svg)
 ![Vue 3](https://img.shields.io/badge/Vue-3.5-42B883.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688.svg)
 
@@ -64,40 +65,38 @@
 
 ## 快速开始
 
-### 环境要求
-- **Python 3.12+**
-- **Node.js 22+**（含 `npm`）
+### 方式一：下载绿色免安装版（推荐，零环境依赖）
 
-### Windows
+适合所有作者与轻量用户——**无需安装 Python、Node.js 或 Git**：
 
-双击项目根目录的 **[start.bat](start.bat)**，或在 PowerShell 中运行：
+1. 前往 **[GitHub Releases](https://github.com/HappinessTiger/yantai/releases)** 下载对应系统的压缩包：
+   - **Windows**：`yantai-windows-x64.zip` → 解压后直接双击 **`yantai.exe`**
+   - **macOS (Apple Silicon)**：`yantai-macos-arm64.tar.gz` → 解压后终端执行 **`./yantai`**
+   - **Linux (x64)**：`yantai-linux-x64.tar.gz` → 解压后终端执行 **`./yantai`**
+2. 启动后浏览器会自动打开 `http://127.0.0.1:8765`。
+3. 稿件与配置保存在程序同级 `data/` 目录；日后升级只需保留或复制 `data/` 目录即可。
+
+> **免配置体验**：即使暂未填写任何模型 API Key，也可以直接点击界面中的 **「示例作品」**（《雨夜来信 · 示例》）和 **「示例规划」** 完整体验编辑、双图规划、伏笔与节奏看板（示例模式不调用任何外部 AI）。
+
+### 方式二：源码一键启动（自动配齐环境）
+
+如果通过 `git clone` 或 `Download ZIP` 获取源码，**也无需提前手动安装 Python 或 Node.js**——首次运行脚本会自动检测本机环境，缺少 Python 3.12+ 或 Node.js 20+ 时会自动在项目目录的 `.tools/` 内下载便携版运行时完成安装与构建（**不需要管理员权限，也不修改系统环境变量**）：
+
+**Windows** — 双击项目根目录的 **[start.bat](start.bat)**，或在 PowerShell 运行：
 
 ```powershell
 .\start.bat
-```
-
-自定义端口或暂不自动打开浏览器：
-
-```powershell
+# 自定义端口或暂不打开浏览器：
 .\start.bat -Port 8766 -NoBrowser
 ```
 
-### macOS / Linux
+**macOS / Linux**：
 
 ```bash
-chmod +x start.sh scripts/start.sh scripts/setup.sh
 ./start.sh
-```
-
-自定义端口或暂不自动打开浏览器：
-
-```bash
+# 自定义端口或暂不打开浏览器：
 ./start.sh --port 8766 --no-browser
 ```
-
-> 首次启动时脚本会自动创建 `.venv`、安装 Python 与前端依赖并构建界面，完成后自动打开 `http://127.0.0.1:8765`。
->
-> **免配置体验**：即使暂未填写任何模型 API Key，也可以直接点击界面中的 **「示例作品」**（《雨夜来信 · 示例》）和 **「示例规划」** 完整体验编辑、双图规划、伏笔与节奏看板（示例模式不调用任何外部 AI）。
 
 ## 模型配置与创作流程
 

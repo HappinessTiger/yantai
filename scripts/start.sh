@@ -16,6 +16,7 @@ elif ! "$VENV_PYTHON" -c "import importlib.util, sys; sys.exit(0 if importlib.ut
 fi
 
 if [[ "$NEEDS_SETUP" -eq 1 ]]; then
+  echo "[Yantai] First run or missing build artifacts. Automatically preparing local environment..."
   bash "$SCRIPT_DIR/setup.sh"
 fi
 

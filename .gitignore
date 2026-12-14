@@ -1,7 +1,10 @@
 .venv/
 .cache/
 .local/
+.tools/
 data/
+build/
+release/
 **/node_modules/
 **/dist/
 **/.sites-runtime/
